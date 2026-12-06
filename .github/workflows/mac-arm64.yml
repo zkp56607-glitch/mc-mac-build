@@ -36,7 +36,7 @@ jobs:
         run: npm run build
 
       - name: Verify patched deps
-        run: npm run verify:patched || echo "warn: patch verify failed"
+        run: npm run verify:patched || echo "warn patch verify failed"
 
       - name: Package pkg and dmg for arm64
         env:
