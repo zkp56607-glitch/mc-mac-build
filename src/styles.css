@@ -1,0 +1,1138 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- theme variables ----------
+ * Renderer JS stamps data-theme='dark'|'light' on <html> (ui.theme; 'system'
+ * resolves via matchMedia). No attribute = dark, so first paint never flashes.
+ * The overlay window is semi-transparent: the panel background alpha comes
+ * from --app-alpha (ui.opacity, stamped by App.tsx; the fallback here only
+ * matters for the first paint). Text and controls stay opaque. */
+:root {
+  /* Keep renderer-controlled font size and background alpha; never fade text. */
+  --answer-font-size: 16px;
+  --app-alpha: 0.55;
+  --app-bg: rgba(37, 40, 48, var(--app-alpha));
+  --app-border: rgba(230, 237, 250, 0.23);
+  --text: #e7e9ee;
+  --text-body: #e7e9ee;
+  --text-muted: #b7bfce;
+  --text-dim: #a9b3c5;
+  --text-faint: #9da8bc;
+  --brand-text: #d4dbe7;
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-soft: rgba(229, 235, 249, 0.025);
+  --border-1: rgba(205, 213, 229, 0.15);
+  --border-soft: rgba(205, 213, 229, 0.11);
+  --btn-bg: rgba(221, 228, 242, 0.045);
+  --btn-border: rgba(207, 217, 236, 0.17);
+  --btn-text: #e1e6f0;
+  --btn-hover: rgba(223, 232, 249, 0.12);
+  --accent: #c6cedf;
+  --accent-hover: #e1e7f2;
+  --accent-soft: rgba(187, 203, 236, 0.08);
+  --accent-text: #c1cce1;
+  --section-text: #d0d8e8;
+  --primary-text: #28303e;
+  --danger: #b84d4c;
+  --error-text: #efb4b0;
+  --on-bg: rgba(218, 229, 251, 0.14);
+  --on-border: rgba(215, 226, 249, 0.27);
+  --on-text: #e5eaf4;
+  --input-bg: rgba(15, 19, 28, 0.22);
+  --select-bg: rgba(15, 19, 28, 0.22);
+  --settings-bg: rgba(23, 27, 36, 0.38);
+  --popup-bg: rgba(37, 40, 48, 0.96);
+  --popup-border: rgba(225, 234, 250, 0.23);
+  --popup-shadow: rgba(12, 16, 24, 0.22);
+  --them-bg: rgba(228, 235, 250, 0.025);
+  --them-border: rgba(204, 216, 238, 0.16);
+  --them-border-hover: rgba(204, 216, 238, 0.30);
+  --me-bg: rgba(228, 235, 250, 0.045);
+  --me-border: rgba(204, 216, 238, 0.16);
+  --me-border-hover: rgba(204, 216, 238, 0.30);
+  --trans-text: #c0cce1;
+  --trans-border: rgba(204, 216, 238, 0.14);
+  --turn-bg: rgba(229, 235, 249, 0.025);
+  --turn-border: rgba(204, 216, 238, 0.16);
+  --tag-bg: rgba(205, 220, 247, 0.07);
+  --tag-text: #b9c5db;
+  --tag-ok-bg: rgba(205, 220, 247, 0.07);
+  --tag-ok-text: #c5d0e3;
+  --tag-live-bg: rgba(170, 78, 77, 0.18);
+  --tag-live-text: #f1b4b0;
+  --tag-wait-bg: rgba(171, 143, 91, 0.14);
+  --tag-wait-text: #e0c99e;
+  --tag-err-bg: rgba(170, 78, 77, 0.18);
+  --tag-err-text: #efb4b0;
+  --hud-text: #bdc8dc;
+  --scrollbar: rgba(190, 205, 232, 0.23);
+  --glass-highlight: rgba(255, 255, 255, 0.045);
+  --focus-ring: #b5c5e4;
+}
+
+:root[data-font-scale='small'] {
+  --answer-font-size: 13px;
+}
+:root[data-font-scale='large'] {
+  --answer-font-size: 19px;
+}
+
+:root[data-theme='light'] {
+  --app-bg: rgba(244, 245, 248, var(--app-alpha));
+  --app-border: rgba(255, 255, 255, 0.72);
+  --text: #25272c;
+  --text-body: #25272c;
+  --text-muted: #535c6c;
+  --text-dim: #606a7c;
+  --text-faint: #687285;
+  --brand-text: #454c5b;
+  --surface: rgba(255, 255, 255, 0.16);
+  --surface-soft: rgba(255, 255, 255, 0.06);
+  --border-1: rgba(83, 89, 103, 0.15);
+  --border-soft: rgba(83, 89, 103, 0.11);
+  --btn-bg: rgba(255, 255, 255, 0.23);
+  --btn-border: rgba(85, 91, 105, 0.17);
+  --btn-text: #303743;
+  --btn-hover: rgba(255, 255, 255, 0.54);
+  --accent: #444c5c;
+  --accent-hover: #303846;
+  --accent-soft: rgba(91, 102, 122, 0.085);
+  --accent-text: #4f5c72;
+  --section-text: #424d60;
+  --primary-text: #fff;
+  --danger: #ac4c49;
+  --error-text: #963f3b;
+  --on-bg: rgba(57, 65, 82, 0.10);
+  --on-border: rgba(57, 65, 82, 0.25);
+  --on-text: #303a4d;
+  --input-bg: rgba(255, 255, 255, 0.21);
+  --select-bg: rgba(255, 255, 255, 0.23);
+  --settings-bg: rgba(244, 245, 248, 0.44);
+  --popup-bg: rgba(244, 245, 248, 0.96);
+  --popup-border: rgba(112, 120, 138, 0.20);
+  --popup-shadow: rgba(20, 25, 35, 0.16);
+  --them-bg: rgba(255, 255, 255, 0.14);
+  --them-border: rgba(117, 124, 140, 0.18);
+  --them-border-hover: rgba(117, 124, 140, 0.34);
+  --me-bg: rgba(223, 227, 236, 0.16);
+  --me-border: rgba(117, 124, 140, 0.18);
+  --me-border-hover: rgba(117, 124, 140, 0.34);
+  --trans-text: #506078;
+  --trans-border: rgba(110, 119, 136, 0.16);
+  --turn-bg: rgba(255, 255, 255, 0.15);
+  --turn-border: rgba(117, 124, 140, 0.18);
+  --tag-bg: rgba(98, 109, 129, 0.075);
+  --tag-text: #536176;
+  --tag-ok-bg: rgba(98, 109, 129, 0.075);
+  --tag-ok-text: #4c5c75;
+  --tag-live-bg: rgba(170, 78, 77, 0.10);
+  --tag-live-text: #9a3d3b;
+  --tag-wait-bg: rgba(164, 130, 65, 0.11);
+  --tag-wait-text: #795b22;
+  --tag-err-bg: rgba(170, 78, 77, 0.10);
+  --tag-err-text: #963f3b;
+  --hud-text: #536176;
+  --scrollbar: rgba(94, 102, 118, 0.24);
+  --glass-highlight: rgba(255, 255, 255, 0.50);
+  --focus-ring: #556b91;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  /* alpha follows ui.opacity; a faint border + light blur keep the box from
+   * reading as a slab while still letting the desktop show through */
+  background: var(--app-bg);
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  overflow: hidden;
+  backdrop-filter: blur(18px) saturate(110%);
+  -webkit-backdrop-filter: blur(18px) saturate(110%);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+}
+
+/* ---------- titlebar ---------- */
+.titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  gap: 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-1);
+  -webkit-app-region: drag;
+  flex-shrink: 0;
+}
+
+.brand {
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: -0.15px;
+  color: var(--brand-text);
+  flex-shrink: 0;
+}
+
+.titlebar-actions {
+  display: flex;
+  gap: 5px;
+  min-width: 0;
+  align-items: center;
+  -webkit-app-region: no-drag;
+  /* English labels run longer than Chinese — wrap instead of overflowing */
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.btn {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border: 1px solid var(--btn-border);
+  border-radius: 7px;
+  padding: 4px 9px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 500;
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  transition: background-color 0.12s, border-color 0.12s;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: var(--btn-hover);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.btn-sm {
+  padding: 1px 7px;
+  font-size: 11px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--primary-text);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-live {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+
+.btn-on {
+  background: var(--on-bg);
+  border-color: var(--on-border);
+  color: var(--on-text);
+}
+
+.btn-close:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* ---------- two-pane layout ---------- */
+.panes {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.pane-transcript {
+  border-right: 1px solid var(--border-1);
+}
+
+.pane-head {
+  display: flex;
+  column-gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border-soft);
+  flex-shrink: 0;
+}
+
+.pane-title {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.3px;
+}
+
+/* session bar */
+.session-bar {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.session-select {
+  background: var(--select-bg);
+  border: 1px solid var(--btn-border);
+  border-radius: 6px;
+  color: var(--btn-text);
+  font-size: 11px;
+  padding: 3px 6px;
+  max-width: 150px;
+  outline: none;
+}
+
+.session-spacer {
+  flex: 1;
+}
+
+.settings-hint {
+  font-size: 10px;
+  color: var(--text-dim);
+  margin: -4px 0 10px;
+  line-height: 1.5;
+}
+
+.pane-hint {
+  font-size: 10px;
+  color: var(--text-faint);
+  margin-right: auto;
+}
+
+.mic-select {
+  background: var(--select-bg);
+  border: 1px solid var(--btn-border);
+  border-radius: 6px;
+  color: var(--btn-text);
+  font-size: 11px;
+  padding: 3px 4px;
+  max-width: 90px;
+  outline: none;
+  -webkit-app-region: no-drag;
+}
+
+/* one-time pointer at the setup wizard for profiles migrated from v1 */
+.upgrade-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  font-size: 11px;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border-bottom: 1px solid var(--border-1);
+  flex-shrink: 0;
+}
+
+.upgrade-banner span {
+  margin-right: auto;
+}
+
+/* transient KB parse warning (e.g. scanned PDF with no text layer) */
+.kb-notice {
+  padding: 4px 10px;
+  font-size: 11px;
+  color: var(--tag-wait-text);
+  background: var(--tag-wait-bg);
+  border-bottom: 1px solid var(--border-1);
+  flex-shrink: 0;
+}
+
+/* selection popup for precise answer/translate */
+.sel-popup {
+  position: fixed;
+  transform: translate(-50%, calc(-100% - 8px));
+  display: flex;
+  gap: 6px;
+  padding: 5px 6px;
+  background: var(--popup-bg);
+  border: 1px solid var(--popup-border);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px var(--popup-shadow);
+  z-index: 50;
+}
+
+.pane-empty {
+  color: var(--text-faint);
+  text-align: center;
+  margin-top: 32px;
+  line-height: 1.8;
+  padding: 0 18px;
+  font-size: 12px;
+}
+
+/* ---------- transcript ---------- */
+.transcript {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+
+.transcript::-webkit-scrollbar,
+.session::-webkit-scrollbar {
+  width: 6px;
+}
+
+.transcript::-webkit-scrollbar-thumb,
+.session::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 3px;
+}
+
+.bubble {
+  border-radius: 8px;
+  padding: 8px 11px;
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  max-width: 88%;
+  cursor: pointer;
+  position: relative;
+}
+
+.bubble-them {
+  background: var(--them-bg);
+  border: 1px solid var(--them-border);
+  align-self: flex-start;
+}
+.bubble-them:hover {
+  border-color: var(--them-border-hover);
+}
+
+.bubble-me {
+  background: var(--me-bg);
+  border: 1px solid var(--me-border);
+  align-self: flex-end;
+}
+.bubble-me:hover {
+  border-color: var(--me-border-hover);
+}
+
+.bubble-role {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.bubble-me .bubble-role {
+  text-align: right;
+}
+
+.bubble-live {
+  /* Partial text remains solid; a dashed edge conveys live state. */
+  border-style: dashed;
+}
+
+.bubble-trans {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px dashed var(--trans-border);
+  color: var(--trans-text);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  user-select: text;
+}
+
+.bubble-text {
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+}
+
+.bubble-meta {
+  margin-top: 4px;
+  font-size: 10px;
+  color: var(--text-dim);
+}
+
+.bubble-btns {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+  gap: 4px;
+}
+
+.bubble-ask {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border: 1px solid var(--btn-border);
+  border-radius: 5px;
+  padding: 2px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.bubble:hover .bubble-btns {
+  display: flex;
+}
+
+.jump-bottom {
+  position: sticky;
+  bottom: 4px;
+  align-self: center;
+  background: var(--accent);
+  color: var(--primary-text);
+  border: none;
+  border-radius: 12px;
+  padding: 4px 12px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* ---------- answer session ---------- */
+.session {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.turn {
+  background: var(--turn-bg);
+  border: 1px solid var(--turn-border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+}
+
+/* Turn kinds keep their textual labels; no colored left rails. */
+.turn-translate,
+.turn-vision,
+.turn-continuous {
+  border-color: var(--turn-border);
+}
+
+.turn-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.turn-tag {
+  font-size: 10px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border-radius: 4px;
+  padding: 1px 6px;
+  flex-shrink: 0;
+}
+
+.turn-label {
+  flex: 1;
+  font-size: 11px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* answer body follows ui.fontScale (P0-3); the transcript pane stays 13px */
+.turn-body {
+  font-size: var(--answer-font-size);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+  color: var(--text-body);
+}
+
+.answer-error {
+  color: var(--error-text);
+}
+
+.cursor {
+  animation: blink 1s step-start infinite;
+  color: var(--accent);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.answer-input {
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--border-soft);
+  flex-shrink: 0;
+}
+
+.answer-input input {
+  flex: 1;
+  min-width: 0;
+  background: var(--input-bg);
+  border: 1px solid var(--btn-border);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 6px 8px;
+  font-size: 12px;
+  outline: none;
+}
+
+.answer-input input:focus {
+  border-color: var(--accent);
+}
+
+/* ---------- settings ---------- */
+.settings {
+  padding: 12px;
+  background: var(--settings-bg);
+  border-bottom: 1px solid var(--border-1);
+  flex-shrink: 0;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.settings-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.settings-row label {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.settings-row input,
+.settings-row select {
+  background: var(--input-bg);
+  border: 1px solid var(--btn-border);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 6px 8px;
+  font-size: 12px;
+  outline: none;
+}
+
+.settings-row input:focus,
+.settings-row select:focus {
+  border-color: var(--accent);
+}
+
+/* opacity slider: value readout sits next to the track */
+.settings-slider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.settings-row .settings-slider input[type='range'] {
+  flex: 1;
+  padding: 0;
+  background: transparent;
+  border: none;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.settings-slider-value {
+  min-width: 3.5em;
+  text-align: right;
+  font-size: 12px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.settings-section {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--section-text);
+  margin: 4px 0 8px;
+  letter-spacing: 0.4px;
+}
+
+.settings-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* 常用 / 高级 split (Phase 2): everything that needs a URL, a model id or a
+ * proxy hides behind this disclosure so the common panel stays short. */
+.settings-advanced {
+  margin: 4px 0 12px;
+  border: 1px solid var(--border-1);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  padding: 8px 10px;
+}
+
+.settings-advanced > summary {
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--section-text);
+  letter-spacing: 0.4px;
+  list-style: none;
+}
+
+.settings-advanced > summary::before {
+  content: '▸ ';
+}
+
+.settings-advanced[open] > summary::before {
+  content: '▾ ';
+}
+
+.settings-advanced > summary::-webkit-details-marker {
+  display: none;
+}
+
+.settings-advanced[open] > summary {
+  margin-bottom: 8px;
+}
+
+/* API-key status line: 已配置 ••••1234 [更换][删除][测试] */
+.key-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.key-mask {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.settings-inline-hint {
+  font-size: 10px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+/* ---------- connection-test verdict (shared component) ----------
+ * src/components/providers/ConnectionResult.tsx renders in BOTH renderer
+ * entries, so these class names exist here and in src/onboarding/setup.css,
+ * each against its own theme tokens. */
+.conn-result {
+  margin-top: 6px;
+}
+
+.conn-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.conn-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.conn-msg {
+  font-size: 11px;
+  color: var(--text-body);
+}
+
+.conn-hint {
+  margin-top: 4px;
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+
+.conn-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.conn-detail-toggle {
+  margin-top: 5px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 10px;
+  color: var(--accent-text);
+  text-decoration: underline;
+  font-family: inherit;
+}
+
+.conn-detail {
+  margin-top: 5px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border-1);
+  font-size: 10px;
+  color: var(--text-dim);
+}
+
+.conn-detail-k {
+  display: inline-block;
+  min-width: 64px;
+  color: var(--text-faint);
+}
+
+.conn-detail-v {
+  font-family: 'Consolas', 'Courier New', monospace;
+}
+
+/* blocking warning shown BEFORE a key is handed to the main process */
+.settings-warn {
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--tag-wait-text);
+  background: var(--tag-wait-bg);
+  border: 1px solid var(--on-border);
+  border-color: var(--tag-wait-text);
+}
+
+/* ---------- diagnostics ----------
+ * read-only on purpose: an editable box invites "cleaning up" a report that is
+ * meant to describe the machine as it is */
+.diagnostics-report {
+  width: 100%;
+  min-height: 220px;
+  resize: vertical;
+  background: var(--input-bg);
+  border: 1px solid var(--btn-border);
+  border-radius: 6px;
+  color: var(--text-body);
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 11px;
+  line-height: 1.55;
+  white-space: pre;
+  outline: none;
+  user-select: text;
+}
+
+/* ---------- help center ----------
+ * Same overlay chrome as .settings (it reuses that class), plus collapsible
+ * topics. Everything is local text: no iframe, no remote content. */
+.help-panel {
+  max-height: 66vh;
+  line-height: 1.65;
+}
+
+.help-topic {
+  border: 1px solid var(--border-1);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
+
+.help-topic > summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  list-style: none;
+}
+
+.help-topic > summary::before {
+  content: '▸ ';
+  color: var(--text-muted);
+}
+
+.help-topic[open] > summary::before {
+  content: '▾ ';
+}
+
+.help-topic > summary::-webkit-details-marker {
+  display: none;
+}
+
+.help-body {
+  margin-top: 8px;
+}
+
+.help-lines {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 11.5px;
+  color: var(--text-body);
+}
+
+.help-lines li {
+  margin-bottom: 5px;
+}
+
+.help-sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--section-text);
+  margin: 8px 0 4px;
+}
+
+.help-note {
+  font-size: 10.5px;
+  color: var(--text-dim);
+  margin-top: 6px;
+}
+
+.help-provider {
+  border-top: 1px solid var(--border-1);
+  padding-top: 8px;
+  margin-top: 10px;
+}
+
+.help-provider-name {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.help-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* ---------- status bar ---------- */
+.statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  border-top: 1px solid var(--border-1);
+  background: var(--surface-soft);
+  flex-shrink: 0;
+  min-height: 28px;
+}
+
+.status-left {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.tag {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--tag-bg);
+  color: var(--tag-text);
+}
+
+.tag-ok {
+  background: var(--tag-ok-bg);
+  color: var(--tag-ok-text);
+}
+
+.tag-live {
+  background: var(--tag-live-bg);
+  color: var(--tag-live-text);
+}
+
+.tag-wait {
+  background: var(--tag-wait-bg);
+  color: var(--tag-wait-text);
+}
+
+.tag-err {
+  background: var(--tag-err-bg);
+  color: var(--tag-err-text);
+}
+
+/* ---------- service health ----------
+ * Compact chips in the status bar; the whole group is ONE button so the bar
+ * gains a single affordance instead of three. */
+.health-chips {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-left: 2px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.health-chip {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  white-space: nowrap;
+}
+
+.health-chip.is-ok {
+  background: var(--tag-ok-bg);
+  color: var(--tag-ok-text);
+}
+
+.health-chip.is-busy {
+  background: var(--tag-wait-bg);
+  color: var(--tag-wait-text);
+}
+
+.health-chip.is-bad {
+  background: var(--tag-err-bg);
+  color: var(--tag-err-text);
+}
+
+.health-panel .health-row {
+  padding: 8px 0;
+  border-top: 1px solid var(--border-soft);
+}
+
+.health-name {
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 74px;
+}
+
+.health-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.status-hud {
+  display: flex;
+  gap: 8px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--hud-text);
+}
+
+.dim {
+  color: var(--text-dim);
+}
+
+/* Local knowledge controls inherit panel opacity; do not introduce an opaque app layer. */
+.rag-settings { margin-block: 16px; }
+.rag-check { display: flex; align-items: flex-start; gap: 8px; margin-block: 9px; }
+.rag-check input { flex: 0 0 auto; margin-top: 3px; }
+.rag-check span, .rag-root { overflow-wrap: anywhere; }
+.rag-root { font-size: 12px; }
+.rag-scope-dialog { width: min(560px, calc(100vw - 40px)); max-height: 80vh; overflow: auto; color: var(--text); background: var(--popup-bg); border: 1px solid var(--border-1); border-radius: 12px; padding: 20px; }
+.rag-scope-dialog::backdrop { background: rgb(0 0 0 / 35%); }
+.rag-scope-dialog fieldset { border: 0; padding: 0; min-width: 0; }
+.rag-document-list { max-height: 35vh; overflow: auto; }
+
+.answer-sources { font-size: 12px; color: var(--text-muted); margin: 6px 0; overflow-wrap: anywhere; }
+.answer-sources summary { cursor: pointer; }
+.answer-sources ul { padding-left: 20px; }
+
+/* Render hints inside the app surface, not Chromium's separate native tooltip. */
+.surface-hint {
+  position: fixed;
+  z-index: 10000;
+  pointer-events: none;
+  max-width: min(280px, calc(100vw - 16px));
+  max-height: 80px;
+  overflow: hidden;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 6px 9px;
+  border: 1px solid var(--popup-border);
+  border-radius: 5px;
+  background: var(--popup-bg);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.4;
+  box-shadow: 0 3px 12px var(--popup-shadow);
+}
+
+/* ---------- compact native glass refinements ----------
+ * Preserve native drag/no-drag regions and all existing component selectors.
+ * No opaque wrapper, whole-window opacity, simulated content or remote font. */
+button, input, select, textarea { font-family: inherit; }
+button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.btn-sm { border-radius: 5px; }
+.bubble-ask:hover { background: var(--btn-hover); }
+.bubble-ask:disabled { opacity: 0.45; cursor: default; }
+.sel-popup, .rag-scope-dialog {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.sel-popup { box-shadow: 0 5px 18px var(--popup-shadow); }
+.settings { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.settings-row input[type='checkbox'], .rag-check input { accent-color: var(--accent); }
+.answer-sources { padding-top: 6px; border-top: 1px solid var(--border-soft); }
+.statusbar, .status-left, .status-hud { flex-wrap: wrap; }
+.statusbar { gap: 5px 8px; }
+.status-left { gap: 4px; min-width: 0; }
+.status-hud { gap: 7px; margin-left: auto; }
+.protection-current, .protection-pending { font-size: 10px; line-height: 1.4; }
+.protection-current { color: var(--text-muted); }
+.protection-pending { color: var(--tag-wait-text); }
+.protection-next { font-size: 11px; padding-inline: 7px; }
+.protection-next[aria-pressed='true'] {
+  background: var(--on-bg); border-color: var(--on-border); color: var(--on-text);
+}
+.protection-update { padding-block: 5px; font-size: 10px; line-height: 1.5; }
+@media (max-width: 760px) {
+  .titlebar { gap: 8px; padding: 6px 8px; align-items: flex-start; }
+  .brand { font-size: 11px; padding-top: 5px; }
+  .titlebar-actions { gap: 4px; }
+  .titlebar-actions .btn { font-size: 11px; padding: 3px 7px; }
+  .titlebar-actions .mic-select { max-width: 85px; }
+  .pane-head { padding: 5px 8px; gap: 4px; }
+  .pane-hint { font-size: 9px; min-width: 0; }
+  .session-select { max-width: 125px; }
+  .transcript, .session { padding: 8px; }
+  .bubble { max-width: 94%; padding: 7px 9px; }
+  .turn { padding: 8px 9px; }
+  .statusbar { padding: 4px 8px; }
+  .status-hud { font-size: 10px; gap: 5px; }
+  .tag, .health-chip { padding: 2px 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+  .cursor { animation: none; }
+}
